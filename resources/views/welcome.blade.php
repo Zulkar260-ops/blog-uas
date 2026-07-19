@@ -28,9 +28,14 @@
                 </a>
             @else
                 <a href="{{ route('login') }}"
-                   class="btn btn-outline-light btn-sm">
+                   class="btn btn-outline-light btn-sm me-2">
                     Login
                 </a>
+
+                 <a href="{{ route('register') }}"
+       class="btn btn-success btn-sm">
+        Register
+    </a>
             @endauth
 
         </div>
