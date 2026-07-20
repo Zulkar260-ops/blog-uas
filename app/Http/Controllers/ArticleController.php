@@ -116,7 +116,8 @@ while (\App\Models\Article::where('slug', $slug)->exists()) {
      */
     public function edit(string $id)
     {
-        $article = \App\Models\Article::findOrFail($id);
+        $article = \App\Models\Article::where('user_id', Auth::id())
+            ->findOrFail($id);
 
     $categories = \App\Models\Category::all();
 
@@ -128,7 +129,8 @@ while (\App\Models\Article::where('slug', $slug)->exists()) {
      */
     public function update(Request $request, string $id)
     {
-         $article = \App\Models\Article::findOrFail($id);
+         $article = \App\Models\Article::where('user_id', Auth::id())
+            ->findOrFail($id);
 
     $request->validate([
         'title' => 'required',
@@ -162,7 +164,8 @@ while (\App\Models\Article::where('slug', $slug)->exists()) {
      */
     public function destroy(string $id)
     {
-         $article = \App\Models\Article::findOrFail($id);
+         $article = \App\Models\Article::where('user_id', Auth::id())
+            ->findOrFail($id);
 
     $article->delete();
 
